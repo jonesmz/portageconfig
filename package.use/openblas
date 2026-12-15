@@ -1,0 +1,4 @@
+##
+# Ensure that the binpkg doesn't hard-code CPU capabilities from the build-host that the package installer lacks.
+##
+sci-libs/openblas cpudetection
