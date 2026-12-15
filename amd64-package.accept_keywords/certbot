@@ -1,5 +1,5 @@
 ##
 # https certs for cloudflare dns
 ##
-app-crypt/certbot
+<app-crypt/certbot-6
 dev-python/cloudflare
