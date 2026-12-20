@@ -1,0 +1,4 @@
+##
+# Specifically enable the (incorrectly named?) amdgpu driver for mesa
+##
+media-libs/mesa video_cards_radeonsi
