@@ -1,0 +1,12 @@
+app-text/tesseract
+app-text/poppler
+app-text/qpdf
+app-text/unpaper
+media-libs/jbig2enc
+media-gfx/pngquant
+dev-python/pikepdf
+dev-python/pypdf
+media-gfx/img2pdf
+app-text/pdftk
+app-misc/recoll
+app-text/pdfsandwich

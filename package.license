@@ -71,3 +71,8 @@ sys-firmware/intel-microcode intel-ucode
 # Accept MakeMKV license
 ##
 media-video/makemkv MakeMKV-EULA
+
+##
+# PDF OCR work for D&D books
+##
+x11-libs/agg free-noncomm
