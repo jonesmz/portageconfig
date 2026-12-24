@@ -10,3 +10,11 @@ media-gfx/img2pdf
 app-text/pdftk
 app-misc/recoll
 app-text/pdfsandwich
+media-gfx/jpegoptim
+media-gfx/optipng
+media-libs/jbig2enc
+dev-python/numpy
+dev-python/pillow
+media-gfx/potrace
+gnome-base/librsvg
+dev-build/ninja
