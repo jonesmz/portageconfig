@@ -19,3 +19,6 @@ media-gfx/potrace
 gnome-base/librsvg
 dev-build/ninja
 dev-texlive/texlive-context
+media-libs/libjpeg-turbo
+dev-python/fonttools
+media-gfx/fontforge
