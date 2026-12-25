@@ -1,0 +1,26 @@
+diff --git a/src/Makefile.in b/src/Makefile.in
+index deb6692..2298e03 100644
+--- a/src/Makefile.in
++++ b/src/Makefile.in
+@@ -245,7 +245,7 @@ CONFIG_OPTIONS = \
+ 	-DCONFIG_UNIX_SRV=\"$(GAMEDIR)/liquidwar-server\" \
+ 	-DCONFIG_UNIX_GEN=\"$(GAMEDIR)/liquidwar-mapgen\"
+ 
+-CMD_CC = $(CC) $(CFLAGS) $(ALCFLAGS) -c $(DEBUG_FLAGS) -Wall -W $(HOST_CPU_CC) $(CONFIG_OPTIONS) $(DEBUG_OPTIONS) $(SPRINTF_OPTIONS) $(ASM_OPTIONS) $(GP2X_OPTIONS) -DUNIX -D_THREAD_SAFE
++CMD_CC = $(CC) $(CFLAGS) -std=gnu17 $(ALCFLAGS) -c $(DEBUG_FLAGS) -Wall -W $(HOST_CPU_CC) $(CONFIG_OPTIONS) $(DEBUG_OPTIONS) $(SPRINTF_OPTIONS) $(ASM_OPTIONS) $(GP2X_OPTIONS) -DUNIX -D_THREAD_SAFE
+ CMD_AS = $(AS) $(ASFLAGS) --32
+ 
+ all: $(EXE_FILES)
+diff --git a/utils/Makefile.in b/utils/Makefile.in
+index 98427b9..cb5031f 100644
+--- a/utils/Makefile.in
++++ b/utils/Makefile.in
+@@ -16,7 +16,7 @@ EXE_FILES = liquidwarcol liquidwarmap liquidwartex
+ OBJ_NAMES = liquidwarcol liquidwarmap liquidwartex
+ OBJ_FILES = $(addsuffix .o, $(OBJ_NAMES))
+ 
+-CMD_CC = $(CC) $(CFLAGS) $(ALCFLAGS) -c -Wall -W $(SNPRINTF_OPTIONS)
++CMD_CC = $(CC) $(CFLAGS) -std=gnu17 $(ALCFLAGS) -c -Wall -W $(SNPRINTF_OPTIONS)
+ 
+ all: $(EXE_FILES) $(OBJ_FILES)
+ 

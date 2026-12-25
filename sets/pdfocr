@@ -18,3 +18,4 @@ dev-python/pillow
 media-gfx/potrace
 gnome-base/librsvg
 dev-build/ninja
+dev-texlive/texlive-context

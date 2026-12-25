@@ -1,0 +1,10 @@
+--- a/cifs.upcall.c
++++ b/cifs.upcall.c
+@@ -29,6 +29,7 @@
+ #include "config.h"
+ #endif /* HAVE_CONFIG_H */
+ 
++#include <limits.h>
+ #include <string.h>
+ #include <getopt.h>
+ #ifdef HAVE_KRB5_KRB5_H
