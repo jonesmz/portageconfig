@@ -6,7 +6,7 @@ app-text/pdftk
 app-text/poppler
 app-text/qpdf
 app-text/tesseract
-app-text/tessdata_best
+app-text/tessdata_fast
 app-text/unpaper
 dev-build/ninja
 dev-python/fonttools
