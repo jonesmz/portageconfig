@@ -14,3 +14,4 @@ sci-libs/clblast
 dev-libs/intel-metrics-library
 dev-util/spirv-headers
 dev-util/spirv-llvm-translator
+dev-util/intel-graphics-system-controller
