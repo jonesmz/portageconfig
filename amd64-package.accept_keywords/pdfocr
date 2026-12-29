@@ -12,6 +12,9 @@ dev-util/intel-graphics-compiler
 dev-util/clinfo
 sci-libs/clblast
 dev-libs/intel-metrics-library
+dev-util/spirv-tools
 dev-util/spirv-headers
 dev-util/spirv-llvm-translator
 dev-util/intel-graphics-system-controller
+dev-libs/level-zero
+
