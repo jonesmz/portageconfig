@@ -2,3 +2,14 @@ dev-python/scikit-image
 dev-python/imageio
 dev-python/lazy-loader
 dev-python/tifffile
+
+sci-ml/pytorch
+sci-ml/caffe2
+sci-ml/torchvision
+dev-libs/cudnn
+dev-libs/intel-compute-runtime
+dev-util/intel-graphics-compiler
+dev-util/clinfo
+sci-libs/clblast
+dev-libs/intel-metrics-library
+dev-util/spirv-headers

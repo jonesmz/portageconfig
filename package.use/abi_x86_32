@@ -8,12 +8,12 @@ virtual/libelf				abi_x86_32
 #R1 virtual/opengl				abi_x86_32
 virtual/libintl				abi_x86_32
 #R4 virtual/libudev				abi_x86_32
-virtual/libcrypt			abi_x86_32
+#R7 virtual/libcrypt			abi_x86_32
 virtual/libiconv			abi_x86_32
 
 sys-libs/gpm				abi_x86_32
 #R6 sys-libs/pam				abi_x86_32
-sys-libs/gdbm				abi_x86_32
+#R7 sys-libs/gdbm				abi_x86_32
 sys-libs/zlib				abi_x86_32
 #R1 sys-libs/libcap				abi_x86_32
 sys-libs/ncurses			abi_x86_32
@@ -22,11 +22,11 @@ sys-libs/libxcrypt			abi_x86_32
 sys-libs/libudev-compat		abi_x86_32
 
 #R1 dev-libs/lzo				abi_x86_32
-dev-libs/icu				abi_x86_32
+#R7 dev-libs/icu				abi_x86_32
 #R2 dev-libs/nss				abi_x86_32
 #R6 dev-libs/gmp				abi_x86_32
 #R3 dev-libs/nspr				abi_x86_32
-dev-libs/glib				abi_x86_32
+#R7 dev-libs/glib				abi_x86_32
 dev-libs/expat				abi_x86_32
 dev-libs/libffi				abi_x86_32
 #R3 dev-libs/libusb				abi_x86_32
@@ -50,12 +50,12 @@ dev-libs/libappindicator	abi_x86_32
 #R6 media-libs/tiff				abi_x86_32
 #R5 media-libs/flac				abi_x86_32
 #R5 media-libs/opus				abi_x86_32
-media-libs/mesa				abi_x86_32
+#media-libs/mesa				abi_x86_32
 #R5 media-libs/dav1d			abi_x86_32
 media-libs/libva			abi_x86_32
-media-libs/libpng			abi_x86_32
+#R7 media-libs/libpng			abi_x86_32
 #R6 media-libs/libogg			abi_x86_32
-media-libs/libwebp			abi_x86_32
+#R7 media-libs/libwebp			abi_x86_32
 #R6 media-libs/harfbuzz			abi_x86_32
 #R4 media-libs/libepoxy			abi_x86_32
 media-libs/libglvnd			abi_x86_32
@@ -67,7 +67,7 @@ media-libs/libglvnd			abi_x86_32
 #R6 media-libs/fontconfig		abi_x86_32
 media-libs/vulkan-loader	abi_x86_32
 media-libs/libpng-compat	abi_x86_32
-media-libs/libjpeg-turbo	abi_x86_32
+#R7 media-libs/libjpeg-turbo	abi_x86_32
 media-libs/libdisplay-info	abi_x86_32
 
 #R1 x11-libs/gtk+				abi_x86_32
@@ -78,7 +78,7 @@ x11-libs/libX11				abi_x86_32
 #R6 x11-libs/libXi				abi_x86_32
 x11-libs/libXau				abi_x86_32
 #R6 x11-libs/libXft				abi_x86_32
-x11-libs/pixman				abi_x86_32
+#R7 x11-libs/pixman				abi_x86_32
 x11-libs/libxcb				abi_x86_32
 x11-libs/libdrm				abi_x86_32
 #R3 x11-libs/libICE				abi_x86_32
@@ -122,7 +122,7 @@ app-arch/xz-utils			abi_x86_32
 sys-apps/lm-sensors			abi_x86_32
 llvm-core/llvm				abi_x86_32
 sci-mathematics/z3			abi_x86_32
-media-gfx/graphite2			abi_x86_32
+#R7 media-gfx/graphite2			abi_x86_32
 #R5 sys-apps/dbus				abi_x86_32
 #R5 media-sound/lame			abi_x86_32
 #R5 media-sound/mpg123-base		abi_x86_32

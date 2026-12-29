@@ -1,2 +1,12 @@
+# existing
 media-gfx/img2pdf -gui
 media-libs/opencv python
+
+# open GPU stack (no proprietary driver)
+media-libs/mesa opencl vulkan
+media-libs/opencv opencl vulkan contrib contribdnn features2d
+dev-python/pyopencl
+sci-libs/clblast
+
+# optional: local offline language model (R-10.1)
+sci-ml/ggml vulkan
