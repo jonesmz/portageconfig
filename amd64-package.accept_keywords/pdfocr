@@ -13,3 +13,4 @@ dev-util/clinfo
 sci-libs/clblast
 dev-libs/intel-metrics-library
 dev-util/spirv-headers
+dev-util/spirv-llvm-translator

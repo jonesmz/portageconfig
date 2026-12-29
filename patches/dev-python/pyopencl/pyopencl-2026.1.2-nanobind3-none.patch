@@ -1,0 +1,358 @@
+diff --git a/src/wrap_cl_part_1.cpp b/src/wrap_cl_part_1.cpp
+index 41f7b7e..e380094 100644
+--- a/src/wrap_cl_part_1.cpp
++++ b/src/wrap_cl_part_1.cpp
+@@ -99,9 +99,9 @@ void pyopencl_expose_part_1(py::module_ &m)
+                   py_dev_type);
+             )
+           },
+-          py::arg("devices").none(true)=py::none(),
+-          py::arg("properties").none(true)=py::none(),
+-          py::arg("dev_type").none(true)=py::none()
++          py::arg("devices").none()=py::none(),
++          py::arg("properties").none()=py::none(),
++          py::arg("dev_type").none()=py::none()
+           )
+       .DEF_SIMPLE_METHOD(get_info)
+       PYOPENCL_EXPOSE_EQUALITY_TESTS
+@@ -126,7 +126,7 @@ void pyopencl_expose_part_1(py::module_ &m)
+       .def(
+         py::init<const context &, const device *, py::object>(),
+         py::arg("context"),
+-        py::arg("device").none(true)=py::none(),
++        py::arg("device").none()=py::none(),
+         py::arg("properties")=py::cast(0))
+       .def("_finalize", &cls::finalize)
+       .DEF_SIMPLE_METHOD(get_info)
+@@ -169,18 +169,18 @@ void pyopencl_expose_part_1(py::module_ &m)
+ 
+ #if PYOPENCL_CL_VERSION >= 0x1020
+   m.def("_enqueue_marker_with_wait_list", enqueue_marker_with_wait_list,
+-      py::arg("queue"), py::arg("wait_for").none(true)=py::none()
++      py::arg("queue"), py::arg("wait_for").none()=py::none()
+       );
+ #endif
+   m.def("_enqueue_marker", enqueue_marker,
+       py::arg("queue")
+       );
+   m.def("_enqueue_wait_for_events", enqueue_wait_for_events,
+-      py::arg("queue"), py::arg("wait_for").none(true)=py::none());
++      py::arg("queue"), py::arg("wait_for").none()=py::none());
+ 
+ #if PYOPENCL_CL_VERSION >= 0x1020
+   m.def("_enqueue_barrier_with_wait_list", enqueue_barrier_with_wait_list,
+-      py::arg("queue"), py::arg("wait_for").none(true)=py::none()
++      py::arg("queue"), py::arg("wait_for").none()=py::none()
+       );
+ #endif
+   m.def("_enqueue_barrier", enqueue_barrier, py::arg("queue"));
+@@ -249,7 +249,7 @@ void pyopencl_expose_part_1(py::module_ &m)
+       py::arg("queue"),
+       py::arg("mem_objects"),
+       py::arg("flags")=0,
+-      py::arg("wait_for").none(true)=py::none()
++      py::arg("wait_for").none()=py::none()
+       );
+ #endif
+ 
+@@ -266,7 +266,7 @@ void pyopencl_expose_part_1(py::module_ &m)
+           py::arg("context"),
+           py::arg("flags"),
+           py::arg("size")=0,
+-          py::arg("hostbuf").none(true)=py::none()
++          py::arg("hostbuf").none()=py::none()
+           )
+ #if PYOPENCL_CL_VERSION >= 0x1010
+       .def("get_sub_region", &cls::get_sub_region,
+@@ -290,7 +290,7 @@ void pyopencl_expose_part_1(py::module_ &m)
+       py::arg("mem"),
+       py::arg("hostbuf"),
+       py::arg("src_offset")=0,
+-      py::arg("wait_for").none(true)=py::none(),
++      py::arg("wait_for").none()=py::none(),
+       py::arg("is_blocking")=true
+       );
+   m.def("_enqueue_write_buffer", enqueue_write_buffer,
+@@ -298,7 +298,7 @@ void pyopencl_expose_part_1(py::module_ &m)
+       py::arg("mem"),
+       py::arg("hostbuf"),
+       py::arg("dst_offset")=0,
+-      py::arg("wait_for").none(true)=py::none(),
++      py::arg("wait_for").none()=py::none(),
+       py::arg("is_blocking")=true
+       );
+   m.def("_enqueue_copy_buffer", enqueue_copy_buffer,
+@@ -308,7 +308,7 @@ void pyopencl_expose_part_1(py::module_ &m)
+       py::arg("byte_count")=-1,
+       py::arg("src_offset")=0,
+       py::arg("dst_offset")=0,
+-      py::arg("wait_for").none(true)=py::none()
++      py::arg("wait_for").none()=py::none()
+       );
+ 
+ #ifdef CL_DEVICE_P2P_DEVICES_AMD
+@@ -317,8 +317,8 @@ void pyopencl_expose_part_1(py::module_ &m)
+       py::arg("queue"),
+       py::arg("src"),
+       py::arg("dst"),
+-      py::arg("byte_count").none(true)=py::none(),
+-      py::arg("wait_for").none(true)=py::none()
++      py::arg("byte_count").none()=py::none(),
++      py::arg("wait_for").none()=py::none()
+       );
+ #endif
+ 
+@@ -334,9 +334,9 @@ void pyopencl_expose_part_1(py::module_ &m)
+       py::arg("buffer_origin"),
+       py::arg("host_origin"),
+       py::arg("region"),
+-      py::arg("buffer_pitches").none(true)=py::none(),
+-      py::arg("host_pitches").none(true)=py::none(),
+-      py::arg("wait_for").none(true)=py::none(),
++      py::arg("buffer_pitches").none()=py::none(),
++      py::arg("host_pitches").none()=py::none(),
++      py::arg("wait_for").none()=py::none(),
+       py::arg("is_blocking")=true
+       );
+   m.def("_enqueue_write_buffer_rect", enqueue_write_buffer_rect,
+@@ -346,9 +346,9 @@ void pyopencl_expose_part_1(py::module_ &m)
+       py::arg("buffer_origin"),
+       py::arg("host_origin"),
+       py::arg("region"),
+-      py::arg("buffer_pitches").none(true)=py::none(),
+-      py::arg("host_pitches").none(true)=py::none(),
+-      py::arg("wait_for").none(true)=py::none(),
++      py::arg("buffer_pitches").none()=py::none(),
++      py::arg("host_pitches").none()=py::none(),
++      py::arg("wait_for").none()=py::none(),
+       py::arg("is_blocking")=true
+       );
+   m.def("_enqueue_copy_buffer_rect", enqueue_copy_buffer_rect,
+@@ -358,9 +358,9 @@ void pyopencl_expose_part_1(py::module_ &m)
+       py::arg("src_origin"),
+       py::arg("dst_origin"),
+       py::arg("region"),
+-      py::arg("src_pitches").none(true)=py::none(),
+-      py::arg("dst_pitches").none(true)=py::none(),
+-      py::arg("wait_for").none(true)=py::none()
++      py::arg("src_pitches").none()=py::none(),
++      py::arg("dst_pitches").none()=py::none(),
++      py::arg("wait_for").none()=py::none()
+       );
+ #endif
+ 
+@@ -372,7 +372,7 @@ void pyopencl_expose_part_1(py::module_ &m)
+   m.def("_enqueue_fill_buffer", enqueue_fill_buffer,
+       py::arg("queue"), py::arg("mem"), py::arg("pattern"),
+       py::arg("offset"), py::arg("size"),
+-      py::arg("wait_for").none(true)=py::none());
++      py::arg("wait_for").none()=py::none());
+ #endif
+ }
+ 
+diff --git a/src/wrap_cl_part_2.cpp b/src/wrap_cl_part_2.cpp
+index 7d8c71f..7fa02a6 100644
+--- a/src/wrap_cl_part_2.cpp
++++ b/src/wrap_cl_part_2.cpp
+@@ -135,9 +135,9 @@ void pyopencl_expose_part_2(py::module_ &m)
+           py::arg("context"),
+           py::arg("flags"),
+           py::arg("format"),
+-          py::arg("shape").none(true)=py::none(),
+-          py::arg("pitches").none(true)=py::none(),
+-          py::arg("hostbuf").none(true)=py::none()
++          py::arg("shape").none()=py::none(),
++          py::arg("pitches").none()=py::none(),
++          py::arg("hostbuf").none()=py::none()
+           )
+ #if PYOPENCL_CL_VERSION >= 0x1020
+       .def_static(
+@@ -161,7 +161,7 @@ void pyopencl_expose_part_2(py::module_ &m)
+           py::arg("flags"),
+           py::arg("format"),
+           py::arg("desc"),
+-          py::arg("hostbuf").none(true)=py::none()
++          py::arg("hostbuf").none()=py::none()
+           )
+ #endif
+       .DEF_SIMPLE_METHOD(get_image_info)
+@@ -287,8 +287,8 @@ void pyopencl_expose_part_2(py::module_ &m)
+     typedef memory_map cls;
+     py::class_<cls>(m, "MemoryMap", py::dynamic_attr())
+       .def("release", &cls::release,
+-          py::arg("queue").none(true)=nullptr,
+-          py::arg("wait_for").none(true)=py::none()
++          py::arg("queue").none()=nullptr,
++          py::arg("wait_for").none()=py::none()
+           )
+       ;
+   }
+@@ -303,8 +303,8 @@ void pyopencl_expose_part_2(py::module_ &m)
+       py::arg("shape"),
+       py::arg("dtype"),
+       py::arg("order")="C",
+-      py::arg("strides").none(true)=py::none(),
+-      py::arg("wait_for").none(true)=py::none(),
++      py::arg("strides").none()=py::none(),
++      py::arg("wait_for").none()=py::none(),
+       py::arg("is_blocking")=true);
+   m.def("enqueue_map_image", enqueue_map_image,
+       py::arg("queue"),
+@@ -315,8 +315,8 @@ void pyopencl_expose_part_2(py::module_ &m)
+       py::arg("shape"),
+       py::arg("dtype"),
+       py::arg("order")="C",
+-      py::arg("strides").none(true)=py::none(),
+-      py::arg("wait_for").none(true)=py::none(),
++      py::arg("strides").none()=py::none(),
++      py::arg("wait_for").none()=py::none(),
+       py::arg("is_blocking")=true);
+ #endif
+ 
+@@ -389,14 +389,14 @@ void pyopencl_expose_part_2(py::module_ &m)
+           py::arg("size"),
+           py::arg("alignment"),
+           py::arg("flags"),
+-          py::arg("queue").none(true)=py::none()
++          py::arg("queue").none()=py::none()
+           )
+       .DEF_SIMPLE_METHOD(release)
+       .def("enqueue_release", &cls::enqueue_release,
+           ":returns: a :class:`pyopencl.Event`\n\n"
+           "|std-enqueue-blurb|",
+-          py::arg("queue").none(true)=py::none(),
+-          py::arg("wait_for").none(true)=py::none()
++          py::arg("queue").none()=py::none(),
++          py::arg("wait_for").none()=py::none()
+           )
+       PYOPENCL_EXPOSE_EQUALITY_TESTS
+       .def("__hash__", [](cls &self) { return (intptr_t) self.svm_ptr(); })
+@@ -426,16 +426,16 @@ void pyopencl_expose_part_2(py::module_ &m)
+       py::arg("is_blocking"),
+       py::arg("dst"),
+       py::arg("src"),
+-      py::arg("wait_for").none(true)=py::none(),
+-      py::arg("byte_count").none(true)=py::none()
++      py::arg("wait_for").none()=py::none(),
++      py::arg("byte_count").none()=py::none()
+       );
+ 
+   m.def("_enqueue_svm_memfill", enqueue_svm_memfill,
+       py::arg("queue"),
+       py::arg("dst"),
+       py::arg("pattern"),
+-      py::arg("byte_count").none(true)=py::none(),
+-      py::arg("wait_for").none(true)=py::none()
++      py::arg("byte_count").none()=py::none(),
++      py::arg("wait_for").none()=py::none()
+       );
+ 
+   m.def("_enqueue_svm_map", enqueue_svm_map,
+@@ -443,14 +443,14 @@ void pyopencl_expose_part_2(py::module_ &m)
+       py::arg("is_blocking"),
+       py::arg("flags"),
+       py::arg("svm"),
+-      py::arg("wait_for").none(true)=py::none(),
+-      py::arg("size").none(true)=py::none()
++      py::arg("wait_for").none()=py::none(),
++      py::arg("size").none()=py::none()
+       );
+ 
+   m.def("_enqueue_svm_unmap", enqueue_svm_unmap,
+       py::arg("queue"),
+       py::arg("svm"),
+-      py::arg("wait_for").none(true)=py::none()
++      py::arg("wait_for").none()=py::none()
+       );
+ #endif
+ 
+@@ -458,8 +458,8 @@ void pyopencl_expose_part_2(py::module_ &m)
+   m.def("_enqueue_svm_migrate_mem", enqueue_svm_migratemem,
+       py::arg("queue"),
+       py::arg("svms"),
+-      py::arg("flags").none(true)=py::none(),
+-      py::arg("wait_for").none(true)=py::none()
++      py::arg("flags").none()=py::none(),
++      py::arg("wait_for").none()=py::none()
+       );
+ #endif
+ 
+@@ -531,17 +531,17 @@ void pyopencl_expose_part_2(py::module_ &m)
+       .DEF_SIMPLE_METHOD(get_build_info)
+       .def("_build", &cls::build,
+           py::arg("options")="",
+-          py::arg("devices").none(true)=py::none())
++          py::arg("devices").none()=py::none())
+ #if PYOPENCL_CL_VERSION >= 0x1020
+       .def("compile", &cls::compile,
+           py::arg("options")="",
+-          py::arg("devices").none(true)=py::none(),
++          py::arg("devices").none()=py::none(),
+           py::arg("headers")=py::list())
+       .def_static("link", &link_program,
+           py::arg("context"),
+           py::arg("programs"),
+           py::arg("options")="",
+-          py::arg("devices").none(true)=py::none()
++          py::arg("devices").none()=py::none()
+           )
+ #endif
+ #if PYOPENCL_CL_VERSION >= 0x2020
+@@ -616,7 +616,7 @@ void pyopencl_expose_part_2(py::module_ &m)
+       .def("get_sub_group_info", &cls::get_sub_group_info,
+           py::arg("device"),
+           py::arg("param"),
+-          py::arg("input_value").none(true)=py::none()
++          py::arg("input_value").none()=py::none()
+           )
+ #endif
+       .def("__call__", &cls::enqueue)
+@@ -639,9 +639,9 @@ void pyopencl_expose_part_2(py::module_ &m)
+       py::arg("queue"),
+       py::arg("kernel"),
+       py::arg("global_work_size"),
+-      py::arg("local_work_size").none(true),
+-      py::arg("global_work_offset").none(true)=py::none(),
+-      py::arg("wait_for").none(true)=py::none(),
++      py::arg("local_work_size").none(),
++      py::arg("global_work_offset").none()=py::none(),
++      py::arg("wait_for").none()=py::none(),
+       py::arg("g_times_l")=false,
+       py::arg("allow_empty_ndrange")=false
+       );
+@@ -714,19 +714,19 @@ void pyopencl_expose_part_2(py::module_ &m)
+   m.def("enqueue_acquire_gl_objects", enqueue_acquire_gl_objects,
+       py::arg("queue"),
+       py::arg("mem_objects"),
+-      py::arg("wait_for").none(true)=py::none()
++      py::arg("wait_for").none()=py::none()
+       );
+   m.def("enqueue_release_gl_objects", enqueue_release_gl_objects,
+       py::arg("queue"),
+       py::arg("mem_objects"),
+-      py::arg("wait_for").none(true)=py::none()
++      py::arg("wait_for").none()=py::none()
+       );
+ 
+ #if defined(cl_khr_gl_sharing) && (cl_khr_gl_sharing >= 1)
+   m.def("get_gl_context_info_khr", get_gl_context_info_khr,
+       py::arg("properties"),
+       py::arg("param_name"),
+-      py::arg("platform").none(true)=py::none()
++      py::arg("platform").none()=py::none()
+       );
+ #endif
+ 
+diff --git a/src/wrap_mempool.cpp b/src/wrap_mempool.cpp
+index d04aa5d..34240fd 100644
+--- a/src/wrap_mempool.cpp
++++ b/src/wrap_mempool.cpp
+@@ -702,7 +702,7 @@ void pyopencl_expose_mempool(py::module_ &m)
+           /* py::kw_only(), */
+           py::arg("alignment")=0,
+           py::arg("flags")=CL_MEM_READ_WRITE,
+-          py::arg("queue").none(true)=nullptr
++          py::arg("queue").none()=nullptr
+           )
+       .def("__call__", pyopencl::svm_allocator_call, py::arg("size"))
+       ;
